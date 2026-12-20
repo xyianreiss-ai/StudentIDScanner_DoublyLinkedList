@@ -1,5 +1,8 @@
 ## Student ID Scanner: A Linked List-Based Attendance Monitoring System
 
+## Video Presentation
+(https://drive.google.com/drive/folders/1vtTWSOTpAsBgtANF2Xe5TRhx4Qk3c6UW?usp=drive_link)
+
 ## Group Members
 Leader: Ogalesco, Xyian Reiss Thurdi S.
 - Acierto, Macky Xhed
