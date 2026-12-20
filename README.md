@@ -70,6 +70,7 @@ Every attendance record uses exactly these keys:
 ## Installation and Setup
 
 1. Install Python
+
 Download and install Python from:
 
 https://www.python.org/downloads/
@@ -77,12 +78,15 @@ https://www.python.org/downloads/
 Make sure Python is accessible from your terminal.
 
 2. Install MySQL
+
 Install and configure MySQL Server on your computer.
+
 Create the project database:
 
 CREATE DATABASE student_attendance;
 
 3. Download or Clone the Project
+
 Place the project folder in your preferred directory.
 
 Example:
@@ -98,12 +102,17 @@ StudentIDScanner_DoublyLinkedList/
     └── scanner/
 
 4. Open the Project
+
 Open Visual Studio Code.
+
 Select:
+
 File → Open Folder → StudentIDScanner
+
 Open the VS Code terminal.
 
 5. Create a Virtual Environment
+
 From the parent project directory, execute:
 
 py -m venv venv
@@ -115,12 +124,15 @@ Activate the virtual environment:
 If the virtual environment already exists, you may skip this step.
 
 6. Install Required Packages
+
 With the virtual environment activated, run:
 
 py -m pip install flask mysql-connector-python python-dotenv opencv-python Pillow "qrcode[pil]"
 
 7. Configure the Environment Variables
+
 Create a .env file in the same folder as app.py.
+
 Add the following configuration:
 
 DB_HOST=localhost
@@ -134,6 +146,7 @@ LATE_AFTER=
 Replace YOUR_MYSQL_PASSWORD with your configured MySQL password.
 
 8. Run the Application
+
 Make sure your terminal is inside the StudentIDScanner folder and your virtual environment is activated.
 
 Execute:
@@ -141,11 +154,26 @@ Execute:
 py app.py
 
 9. Access the Website
+
 Open a web browser and visit:
 
 http://127.0.0.1:5000
 
 The Student ID Scanner Attendance Monitoring System should now be accessible locally.
+
+## Usage Instructions
+
+1. Open the application using your browser.
+
+2. Register student information in the registration module.
+
+3. Generate a QR code associated with the student's ID.
+
+4. Scan the student's QR code using the scanner module.
+
+5. View attendance records and statistics through the dashboard.
+
+6. Manage and review attendance information using the system's available features.
 
 ## Notes
 * **Camera:** browsers only allow it on `http://localhost` / `127.0.0.1` or on `https://`.
