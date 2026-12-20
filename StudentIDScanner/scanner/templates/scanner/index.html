@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Scan QR ID{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow">Attendance check-in</span>
+  <h1>Scan your student QR ID</h1>
+  <p>Hold the QR code in front of the camera. It is captured automatically &mdash; no button needed.</p>
+</section>
+
+<div class="layout">
+  <section class="panel">
+    <div id="viewport" class="viewport">
+      <div id="reader"></div>
+      <div id="camera-msg" class="camera-msg">Starting camera&hellip;</div>
+      <div id="flash" class="flash-overlay"></div>
+    </div>
+    <p class="muted center" id="camera-hint">Allow camera access when your browser asks.</p>
+    <button id="retry-camera" class="secondary hidden" type="button">Try camera again</button>
+
+    <details class="manual">
+      <summary>Camera not working? Type the ID or use a USB scanner</summary>
+      <form id="manual-form" class="inline-form">
+        <input id="manual-id" placeholder="2025-00123-MN-0" autocomplete="off" autocapitalize="characters" required>
+        <button>Record</button>
+      </form>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Last scanned</h2>
+    <div id="scan-result" class="result idle">
+      <div class="result-photo"><span>?</span></div>
+      <div class="result-body">
+        <h3>Ready to scan</h3>
+        <p>Student details will appear here.</p>
+      </div>
+    </div>
+    <p class="muted small">Each student can only be recorded once per day.</p>
+  </section>
+</div>
+
+<script src="{{ url_for('scanner.static', filename='vendor/html5-qrcode.min.js') }}"></script>
+<script src="{{ url_for('scanner.static', filename='scanner.js') }}"></script>
+{% endblock %}

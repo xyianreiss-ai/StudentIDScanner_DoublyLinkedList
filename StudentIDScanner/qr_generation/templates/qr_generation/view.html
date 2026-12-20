@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}QR for {{ student.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>QR code</h1>
+  <a class="button secondary" href="{{ url_for('qr.index') }}">All QR codes</a></div>
+<section class="panel center qr-view">
+  {% if student.photo_filename %}<img class="avatar" src="{{ photo_url(student.photo_filename) }}" alt="">{% endif %}
+  <h2>{{ student.name }}</h2>
+  <p class="muted">{{ student.student_id }} &bull; {{ student.section }}</p>
+  <img class="qr-big" src="{{ url_for('qr.image', student_id=student.student_id) }}" alt="QR code">
+  <p><a class="button" href="{{ url_for('qr.download', student_id=student.student_id) }}">Download QR (PNG)</a></p>
+</section>
+{% endblock %}

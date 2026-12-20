@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Student registration{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Student registration</h1><p class="muted">{{ students|length }} student{{ '' if students|length == 1 else 's' }}</p></div>
+  <a class="button" href="{{ url_for('registration.new') }}">+ Register student</a>
+</div>
+<form class="search" method="get">
+  <input name="search" value="{{ search }}" placeholder="Search ID, name or section">
+  <button>Search</button>
+</form>
+<section class="panel">
+  <div class="table-wrap"><table>
+    <tr><th>Photo</th><th>Student ID</th><th>Name</th><th>Section</th><th>QR code</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{% if s.photo_filename %}<img class="thumb" src="{{ photo_url(s.photo_filename) }}" alt="">{% else %}<span class="thumb blank">{{ s.name[:1] }}</span>{% endif %}</td>
+      <td>{{ s.student_id }}</td><td>{{ s.name }}</td><td>{{ s.section }}</td>
+      <td><a href="{{ url_for('qr.view', student_id=s.student_id) }}">View</a> &middot;
+          <a href="{{ url_for('qr.download', student_id=s.student_id) }}">Download</a></td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="muted">No students found.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}

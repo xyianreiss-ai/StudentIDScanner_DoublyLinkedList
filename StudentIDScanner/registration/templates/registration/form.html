@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Register student{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Register student</h1>
+  <a class="button secondary" href="{{ url_for('registration.index') }}">Back to list</a></div>
+
+<form class="panel form" method="post" enctype="multipart/form-data" id="reg-form"
+      data-check-url="{{ url_for('registration.check_id') }}">
+  <label>Student ID <small class="muted">(YYYY-NNNNN-BR-N)</small>
+    <input name="student_id" id="student-id" value="{{ form.student_id }}" placeholder="2025-00123-MN-0"
+           pattern="[0-9]{4}-[0-9]{5}-[A-Za-z]{2}-[0-9]" title="Format: YYYY-NNNNN-BR-N, e.g. 2025-00123-MN-0"
+           autocomplete="off" required>
+    <span id="id-status" class="field-status"></span>
+  </label>
+  <label>Full name
+    <input name="name" value="{{ form.name }}" maxlength="150" required>
+  </label>
+  <label>Section
+    <input name="section" value="{{ form.section }}" placeholder="BSCpE 2-1" maxlength="50" required>
+  </label>
+
+  <div class="photo-box">
+    <span class="label-text">Photo <small class="muted">(optional)</small></span>
+    <div class="photo-row">
+      <div class="photo-preview" id="photo-preview"><span>No photo</span></div>
+      <div class="photo-actions">
+        <input type="file" name="photo" id="photo-input" accept="image/jpeg,image/png,image/webp">
+        <button type="button" class="secondary" id="camera-btn">Use camera</button>
+        <button type="button" class="secondary hidden" id="clear-photo">Remove photo</button>
+      </div>
+    </div>
+    <div id="camera-box" class="camera-box hidden">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <div><button type="button" id="snap-btn">Take photo</button>
+           <button type="button" class="secondary" id="close-camera">Cancel</button></div>
+    </div>
+    <canvas id="snap-canvas" class="hidden"></canvas>
+  </div>
+
+  <button id="submit-btn">Register student</button>
+</form>
+<script src="{{ url_for('registration.static', filename='register.js') }}"></script>
+{% endblock %}

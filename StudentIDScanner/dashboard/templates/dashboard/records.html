@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Attendance records{% endblock %}
+{% block content %}
+{% set export_args = {'search': f.search, 'sort': f.sort, 'order': f.order, 'status': f.status, 'date': date_value} %}
+<div class="page-head">
+  <div><h1>Attendance records</h1>
+    <p class="muted"><b>{{ total }}</b> record{{ '' if total == 1 else 's' }} shown
+      {% for st in statuses %}&middot; {{ st }}: {{ breakdown[st] }} {% endfor %}</p></div>
+  <a class="button" href="{{ url_for('dashboard.export', **export_args) }}">Export CSV</a>
+</div>
+
+<section class="panel">
+  <form class="filters" method="get">
+    <input name="search" value="{{ f.search }}" placeholder="Search student ID, name, section&hellip;">
+    <select name="status">
+      <option value="">All statuses</option>
+      {% for st in statuses %}<option {{ 'selected' if f.status == st }}>{{ st }}</option>{% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ date_value }}" title="Only this date">
+    <select name="sort" title="Sort by">
+      {% for key, label in [('timestamp','Time'),('student_id','Student ID'),('name','Name'),('section','Section'),('status','Status')] %}
+      <option value="{{ key }}" {{ 'selected' if f.sort == key }}>Sort: {{ label }}</option>{% endfor %}
+    </select>
+    <select name="order">
+      <option value="desc" {{ 'selected' if f.order == 'desc' }}>Newest / Z-A</option>
+      <option value="asc" {{ 'selected' if f.order == 'asc' }}>Oldest / A-Z</option>
+    </select>
+    <button>Apply</button>
+    <a class="button secondary" href="{{ url_for('dashboard.records') }}">Reset</a>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Add attendance manually</h2>
+  <form class="filters" method="post" action="{{ url_for('dashboard.add') }}">
+    <input type="hidden" name="next" value="{{ current_url }}">
+    <select name="student_id" required>
+      <option value="">Choose student&hellip;</option>
+      {% for s in students %}<option value="{{ s.student_id }}">{{ s.name }} &mdash; {{ s.student_id }} ({{ s.section }})</option>{% endfor %}
+    </select>
+    <select name="status">{% for st in statuses %}<option>{{ st }}</option>{% endfor %}</select>
+    <input type="datetime-local" name="timestamp" value="{{ now }}" title="Date and time">
+    <button>Add record</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="table-wrap"><table>
+    <tr><th>Student ID</th><th>Name</th><th>Section</th><th>Status</th><th>Timestamp</th><th>Actions</th></tr>
+    {% for r in records %}
+    <tr>
+      <td>{{ r.student_id }}</td><td>{{ r.name }}</td><td>{{ r.section }}</td>
+      <td><form class="inline" method="post" action="{{ url_for('dashboard.update') }}">
+        <input type="hidden" name="student_id" value="{{ r.student_id }}">
+        <input type="hidden" name="timestamp" value="{{ r.timestamp }}">
+        <input type="hidden" name="next" value="{{ current_url }}">
+        <select name="status">{% for st in statuses %}<option {{ 'selected' if r.status == st }}>{{ st }}</option>{% endfor %}</select>
+        <button class="small">Update</button></form></td>
+      <td>{{ r.timestamp }}</td>
+      <td><form method="post" action="{{ url_for('dashboard.delete') }}" onsubmit="return confirm('Delete this record?')">
+        <input type="hidden" name="student_id" value="{{ r.student_id }}">
+        <input type="hidden" name="timestamp" value="{{ r.timestamp }}">
+        <input type="hidden" name="next" value="{{ current_url }}">
+        <button class="danger small">Delete</button></form></td>
+    </tr>
+    {% else %}<tr><td colspan="6" class="muted">No records found.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}

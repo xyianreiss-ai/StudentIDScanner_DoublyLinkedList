@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Dashboard</h1><p class="muted">Attendance for today, {{ s.today }}</p></div>
+  <a class="button" href="{{ url_for('dashboard.records') }}">View all records</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><small>Registered students</small><strong>{{ s.total_students }}</strong></div>
+  <div class="stat"><small>Recorded today</small><strong>{{ s.today_total }}</strong></div>
+  <div class="stat"><small>Attendance rate today</small><strong>{{ s.attendance_rate }}%</strong></div>
+  <div class="stat"><small>Not yet checked in</small><strong>{{ s.not_yet_recorded }}</strong></div>
+  {% for st in statuses %}
+  <div class="stat st-{{ st|lower }}"><small>{{ st }} today</small><strong>{{ s.today_counts[st] }}</strong></div>
+  {% endfor %}
+  <div class="stat"><small>All-time records</small><strong>{{ s.total_records }}</strong></div>
+</div>
+
+<div class="layout even">
+  <section class="panel">
+    <h2>Last 7 days <small class="muted">(Present + Late)</small></h2>
+    <div class="bars">
+      {% for d in s.week %}
+      <div class="bar-col" title="{{ d.date }}: {{ d.count }}">
+        <span class="bar-n">{{ d.count }}</span>
+        <div class="bar"><i style="height: {{ d.pct }}%"></i></div>
+        <span class="bar-l">{{ d.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Today by section</h2>
+    {% if s.sections %}
+    <div class="table-wrap"><table>
+      <tr><th>Section</th>{% for st in statuses %}<th>{{ st }}</th>{% endfor %}<th>Total</th></tr>
+      {% for name, row in s.sections.items() %}
+      <tr><td>{{ name }}</td>{% for st in statuses %}<td>{{ row[st] }}</td>{% endfor %}<td><b>{{ row.total }}</b></td></tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No attendance recorded yet today.</p>{% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Recent attendance</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Student ID</th><th>Name</th><th>Section</th><th>Status</th><th>Timestamp</th></tr>
+    {% for r in s.recent %}
+    <tr><td>{{ r.student_id }}</td><td>{{ r.name }}</td><td>{{ r.section }}</td>
+        <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td><td>{{ r.timestamp }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">No records yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}

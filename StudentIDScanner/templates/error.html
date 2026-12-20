@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel center">
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  {% if detail %}<p class="muted small"><code>{{ detail }}</code></p>{% endif %}
+  <p><a class="button" href="{{ url_for('scanner.index') }}">Back to scanner</a></p>
+</section>
+{% endblock %}

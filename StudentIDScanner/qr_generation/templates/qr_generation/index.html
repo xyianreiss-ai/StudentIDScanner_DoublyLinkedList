@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}QR codes{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>QR code generation</h1><p class="muted">Each QR contains only the student ID.</p></div>
+  {% if students %}<a class="button" href="{{ url_for('qr.download_all', search=search) }}">Download all (ZIP)</a>{% endif %}
+</div>
+<form class="search" method="get">
+  <input name="search" value="{{ search }}" placeholder="Search ID, name or section">
+  <button>Search</button>
+</form>
+<div class="qr-grid">
+  {% for s in students %}
+  <div class="qr-card">
+    <a href="{{ url_for('qr.view', student_id=s.student_id) }}"><img src="{{ url_for('qr.image', student_id=s.student_id) }}" alt="QR for {{ s.student_id }}" loading="lazy"></a>
+    <strong>{{ s.name }}</strong>
+    <span class="muted">{{ s.student_id }} &bull; {{ s.section }}</span>
+    <a class="button small" href="{{ url_for('qr.download', student_id=s.student_id) }}">Download PNG</a>
+  </div>
+  {% else %}
+  <section class="panel"><p class="muted">No students yet. <a href="{{ url_for('registration.new') }}">Register one</a> to generate a QR.</p></section>
+  {% endfor %}
+</div>
+{% endblock %}
